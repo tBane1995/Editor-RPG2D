@@ -75,7 +75,7 @@ void main() {
         st.y = st.y * 2.0;
         st *= 10.0;
 
-        vec2 F = cellular2x2x2(vec3(st, time / 4.0));
+        vec2 F = cellular2x2x2(vec3(st, time / 8.0));
 
         float n = smoothstep(0.4, 0.5, F.x);
         vec4 final_color;

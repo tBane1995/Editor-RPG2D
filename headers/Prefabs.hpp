@@ -181,105 +181,125 @@ void loadPrefabs() {
 
     // MONSTERS TO-DO - heights
 
-    Monster* dziobak = new Monster(L"monsters\\dziobak", 72, 36, 50, 10);
-    dziobak->attributes[Attribute::HP] = 40;
-    dziobak->attributes[Attribute::HP_max] = 40;
-    dziobak->attributes[Attribute::MP] = 10;
-    dziobak->attributes[Attribute::MP_max] = 10;
-    dziobak->attributes[Attribute::STRENGTH] = 2;
-    dziobak->attributes[Attribute::DEXTERITY] = 2;
-    dziobak->attributes[Attribute::INTELLIGENCE] = 2;
-    prefabs.push_back(dziobak);
+    {
+        Monster* monster = new Monster(L"monsters\\dziobak", 72, 36, 50, 10);
+        monster->attributes[Attribute::HP] = 40;
+        monster->attributes[Attribute::HP_max] = 40;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 2;
+        monster->attributes[Attribute::DEXTERITY] = 2;
+        monster->attributes[Attribute::INTELLIGENCE] = 2;
+        prefabs.push_back(monster);
+    }
 
-    Monster* goblin = new Monster(L"monsters\\goblin", 32, 16, 50, 20);
-    goblin->attributes[Attribute::HP] = 80;
-    goblin->attributes[Attribute::HP_max] = 80;
-    goblin->attributes[Attribute::MP] = 10;
-    goblin->attributes[Attribute::MP_max] = 10;
-    goblin->attributes[Attribute::STRENGTH] = 8;
-    goblin->attributes[Attribute::DEXTERITY] = 4;
-    goblin->attributes[Attribute::INTELLIGENCE] = 2;
-    prefabs.push_back(goblin);
+    {
+        Monster* monster = new Monster(L"monsters\\goblin", 32, 16, 50, 20);
+        monster->attributes[Attribute::HP] = 80;
+        monster->attributes[Attribute::HP_max] = 80;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 8;
+        monster->attributes[Attribute::DEXTERITY] = 4;
+        monster->attributes[Attribute::INTELLIGENCE] = 2;
+        prefabs.push_back(monster);
+    }
 
-    Monster* wilczur = new Monster(L"monsters\\wilczur", 70, 35, 60, 50);
-    wilczur->attributes[Attribute::HP] = 120;
-    wilczur->attributes[Attribute::HP_max] = 120;
-    wilczur->attributes[Attribute::MP] = 10;
-    wilczur->attributes[Attribute::MP_max] = 10;
-    wilczur->attributes[Attribute::STRENGTH] = 12;
-    wilczur->attributes[Attribute::DEXTERITY] = 6;
-    wilczur->attributes[Attribute::INTELLIGENCE] = 3;
-    prefabs.push_back(wilczur);
+    {
+        Monster* monster = new Monster(L"monsters\\wilczur", 70, 35, 60, 50);
+        monster->attributes[Attribute::HP] = 120;
+        monster->attributes[Attribute::HP_max] = 120;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 12;
+        monster->attributes[Attribute::DEXTERITY] = 6;
+        monster->attributes[Attribute::INTELLIGENCE] = 3;
+        prefabs.push_back(monster);
+    }
 
-    Monster* jaszczur = new Monster(L"monsters\\jaszczur", 70, 35, 50, 80);
-    jaszczur->attributes[Attribute::HP] = 160;
-    jaszczur->attributes[Attribute::HP_max] = 160;
-    jaszczur->attributes[Attribute::MP] = 10;
-    jaszczur->attributes[Attribute::MP_max] = 10;
-    jaszczur->attributes[Attribute::STRENGTH] = 16;
-    jaszczur->attributes[Attribute::DEXTERITY] = 8;
-    jaszczur->attributes[Attribute::INTELLIGENCE] = 4;
-    prefabs.push_back(jaszczur);
+    {
+        Monster* monster = new Monster(L"monsters\\jaszczur", 70, 35, 50, 80);
+        monster->attributes[Attribute::HP] = 160;
+        monster->attributes[Attribute::HP_max] = 160;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 16;
+        monster->attributes[Attribute::DEXTERITY] = 8;
+        monster->attributes[Attribute::INTELLIGENCE] = 4;
+        prefabs.push_back(monster);
+    }
 
-    Monster* niedzwiedz = new Monster(L"monsters\\niedzwiedz", 70, 35, 75, 80);
-    niedzwiedz->attributes[Attribute::HP] = 160;
-    niedzwiedz->attributes[Attribute::HP_max] = 160;
-    niedzwiedz->attributes[Attribute::MP] = 10;
-    niedzwiedz->attributes[Attribute::MP_max] = 10;
-    niedzwiedz->attributes[Attribute::STRENGTH] = 16;
-    niedzwiedz->attributes[Attribute::DEXTERITY] = 8;
-    niedzwiedz->attributes[Attribute::INTELLIGENCE] = 4;
-    prefabs.push_back(niedzwiedz);
+    {
+        Monster* monster = new Monster(L"monsters\\niedzwiedz", 70, 35, 75, 80);
+        monster->attributes[Attribute::HP] = 160;
+        monster->attributes[Attribute::HP_max] = 160;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 16;
+        monster->attributes[Attribute::DEXTERITY] = 8;
+        monster->attributes[Attribute::INTELLIGENCE] = 4;
+        prefabs.push_back(monster);
+    }
 
-    Monster* szpon = new Monster(L"monsters\\szpon", 66, 32, 75, 100);
-    szpon->attributes[Attribute::HP] = 200;
-    szpon->attributes[Attribute::HP_max] = 200;
-    szpon->attributes[Attribute::MP] = 10;
-    szpon->attributes[Attribute::MP_max] = 10;
-    szpon->attributes[Attribute::STRENGTH] = 20;
-    szpon->attributes[Attribute::DEXTERITY] = 10;
-    szpon->attributes[Attribute::INTELLIGENCE] = 5;
-    prefabs.push_back(szpon);
+    {
+        Monster* monster = new Monster(L"monsters\\szpon", 66, 32, 75, 100);
+        monster->attributes[Attribute::HP] = 200;
+        monster->attributes[Attribute::HP_max] = 200;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 20;
+        monster->attributes[Attribute::DEXTERITY] = 10;
+        monster->attributes[Attribute::INTELLIGENCE] = 5;
+        prefabs.push_back(monster);
+    }
 
-    Monster* kolcorozec = new Monster(L"monsters\\kolcorozec", 70, 35, 70, 140);
-    kolcorozec->attributes[Attribute::HP] = 240;
-    kolcorozec->attributes[Attribute::HP_max] = 240;
-    kolcorozec->attributes[Attribute::MP] = 10;
-    kolcorozec->attributes[Attribute::MP_max] = 10;
-    kolcorozec->attributes[Attribute::STRENGTH] = 24;
-    kolcorozec->attributes[Attribute::DEXTERITY] = 12;
-    kolcorozec->attributes[Attribute::INTELLIGENCE] = 6;
-    prefabs.push_back(kolcorozec);
+    {
+        Monster* monster = new Monster(L"monsters\\kolcorozec", 70, 35, 70, 140);
+        monster->attributes[Attribute::HP] = 240;
+        monster->attributes[Attribute::HP_max] = 240;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 24;
+        monster->attributes[Attribute::DEXTERITY] = 12;
+        monster->attributes[Attribute::INTELLIGENCE] = 6;
+        prefabs.push_back(monster);
+    }
 
-    Monster* golem = new Monster(L"monsters\\golem", 90, 60, 80, 180);
-    golem->attributes[Attribute::HP] = 280;
-    golem->attributes[Attribute::HP_max] = 280;
-    golem->attributes[Attribute::MP] = 10;
-    golem->attributes[Attribute::MP_max] = 10;
-    golem->attributes[Attribute::STRENGTH] = 28;
-    golem->attributes[Attribute::DEXTERITY] = 14;
-    golem->attributes[Attribute::INTELLIGENCE] = 7;
-    prefabs.push_back(golem);
+    {
+        Monster* monster = new Monster(L"monsters\\golem", 90, 60, 80, 180);
+        monster->attributes[Attribute::HP] = 280;
+        monster->attributes[Attribute::HP_max] = 280;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 28;
+        monster->attributes[Attribute::DEXTERITY] = 14;
+        monster->attributes[Attribute::INTELLIGENCE] = 7;
+        prefabs.push_back(monster);
+    }
 
-    Monster* troll = new Monster(L"monsters\\troll", 90, 60, 85, 240);
-    troll->attributes[Attribute::HP] = 320;
-    troll->attributes[Attribute::HP_max] = 320;
-    troll->attributes[Attribute::MP] = 10;
-    troll->attributes[Attribute::MP_max] = 10;
-    troll->attributes[Attribute::STRENGTH] = 32;
-    troll->attributes[Attribute::DEXTERITY] = 16;
-    troll->attributes[Attribute::INTELLIGENCE] = 8;
-    prefabs.push_back(troll);
+    {
+        Monster* monster = new Monster(L"monsters\\troll", 90, 60, 85, 240);
+        monster->attributes[Attribute::HP] = 320;
+        monster->attributes[Attribute::HP_max] = 320;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 32;
+        monster->attributes[Attribute::DEXTERITY] = 16;
+        monster->attributes[Attribute::INTELLIGENCE] = 8;
+        prefabs.push_back(monster);
+    }
 
-    Monster* bies = new Monster(L"monsters\\bies", 90, 60, 85, 300);
-    bies->attributes[Attribute::HP] = 360;
-    bies->attributes[Attribute::HP_max] = 360;
-    bies->attributes[Attribute::MP] = 10;
-    bies->attributes[Attribute::MP_max] = 10;
-    bies->attributes[Attribute::STRENGTH] = 36;
-    bies->attributes[Attribute::DEXTERITY] = 18;
-    bies->attributes[Attribute::INTELLIGENCE] = 9;
-    prefabs.push_back(bies);
+    {
+        Monster* monster = new Monster(L"monsters\\bies", 90, 60, 85, 300);
+        monster->attributes[Attribute::HP] = 360;
+        monster->attributes[Attribute::HP_max] = 360;
+        monster->attributes[Attribute::MP] = 10;
+        monster->attributes[Attribute::MP_max] = 10;
+        monster->attributes[Attribute::STRENGTH] = 36;
+        monster->attributes[Attribute::DEXTERITY] = 18;
+        monster->attributes[Attribute::INTELLIGENCE] = 9;
+        prefabs.push_back(monster);
+    }
 }
 
 

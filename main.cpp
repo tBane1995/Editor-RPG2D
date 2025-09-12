@@ -18,7 +18,6 @@
 #include <functional>
 #include <string>
 #include <regex>    // for std::smatch
-//#include <windows.h>
 
 #include "headers/Window.hpp"
 #include "headers/Time.hpp"

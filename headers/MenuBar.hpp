@@ -14,7 +14,7 @@ public:
     }
 
     ~OptionButton() {
-        if(checkbox != nullptr)
+        if (checkbox != nullptr)
             delete checkbox;
     }
 
@@ -27,7 +27,7 @@ public:
 
     void draw() {
         ButtonWithText::draw();
-        if(checkbox != nullptr)
+        if (checkbox != nullptr)
             checkbox->draw();
     }
 
@@ -115,9 +115,9 @@ public:
 
     // WE - WORLD EDITOR /////////////////////////////////////////////////////////////
     // FILE
-    ButtonWithText* WE_newWorldBtn;                        
-    ButtonWithText* WE_loadWorldBtn;                       
-    ButtonWithText* WE_saveWorldBtn;                       
+    ButtonWithText* WE_newWorldBtn;
+    ButtonWithText* WE_loadWorldBtn;
+    ButtonWithText* WE_saveWorldBtn;
 
     // RENDER
     OptionButton* WE_show_bordersBtn;
@@ -132,7 +132,7 @@ public:
 
     // TOOLS
     OptionButton* WE_show_paletteBtn;
-    
+
     // HELP
     ButtonWithText* WE_settingsBtn;
     ButtonWithText* WE_instructionsBtn;
@@ -140,7 +140,7 @@ public:
 
     // BE - Building Editor ///////////////////////////////////////////////////////////////////////////////////
     // FILE
-    ButtonWithText* BE_closeBtn; 
+    ButtonWithText* BE_closeBtn;
 
     // RENDER
     OptionButton* BE_show_collidersBtn;
@@ -157,7 +157,7 @@ public:
 
     // ME - Mesh Editor ////////////////////////////////////////////////////////////////////////////////////////////
     // FILE
-    ButtonWithText* ME_closeBtn; 
+    ButtonWithText* ME_closeBtn;
 
     // RENDER
     OptionButton* ME_show_gridBtn;
@@ -166,7 +166,7 @@ public:
     ButtonWithText* ME_settingsBtn;
     ButtonWithText* ME_instructionsBtn;
     ButtonWithText* ME_aboutBtn;
-    
+
 
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -351,7 +351,8 @@ public:
                 palette->close();
                 WE_show_paletteBtn->checkbox->value = false;
 
-            }else if(palette->state == PaletteStates::Close) {
+            }
+            else if (palette->state == PaletteStates::Close) {
                 palette->open();
                 WE_show_paletteBtn->checkbox->value = true;
             }
@@ -473,7 +474,7 @@ public:
             (renderer->BE_renderBuildingsOutside) ? renderer->BE_renderBuildingsOutside = false : renderer->BE_renderBuildingsOutside = true;
             BE_show_buildingsOutsidesBtn->checkbox->value = renderer->BE_renderBuildingsOutside;
             };
-        
+
         // TOOLS
         BE_show_paletteBtn = new OptionButton("Show Palette");
         BE_show_paletteBtn->checkbox = new CheckBox();
@@ -545,7 +546,7 @@ public:
             ));
             };
 
-        
+
 
         BE_aboutBtn = new ButtonWithText("About");
         BE_aboutBtn->onclick_func = [this]() {
@@ -640,7 +641,7 @@ public:
             menu[3]->addOption(WE_settingsBtn);
             menu[3]->addOption(WE_instructionsBtn);
             menu[3]->addOption(WE_aboutBtn);
-            
+
         }
         else if (type == MenuBarType::BuildingEditor) {
             menu.clear();
@@ -670,7 +671,7 @@ public:
             menu[3]->addOption(BE_settingsBtn);
             menu[3]->addOption(BE_instructionsBtn);
             menu[3]->addOption(BE_aboutBtn);
-            
+
         }
         else if (type == MenuBarType::MeshEditor) {
             menu.clear();
@@ -695,8 +696,8 @@ public:
             menu[2]->addOption(ME_settingsBtn);
             menu[2]->addOption(ME_instructionsBtn);
             menu[2]->addOption(ME_aboutBtn);
-            
-        }   
+
+        }
     }
 
     sf::Vector2f getSize() {
@@ -724,7 +725,7 @@ public:
                     o->cursorHover();
             }
         }
-        
+
 
     }
 
@@ -738,7 +739,7 @@ public:
                 clicked_in_menu = true;
                 state = MenuBarStates::Open;
             }
-        }       
+        }
 
         if (clickedMenuButton) {
             for (auto& o : clickedMenuButton->options) {
@@ -809,7 +810,7 @@ public:
 
         for (auto& m : menu)
             m->draw();
-        
+
         if (state == MenuBarStates::Open) {
             if (clickedMenuButton) {
                 for (auto& o : clickedMenuButton->options)

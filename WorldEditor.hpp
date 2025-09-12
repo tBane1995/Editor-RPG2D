@@ -98,6 +98,7 @@ void Editor() {
                 mapa = new Mapa();
 
                 //cam->setPosition(sf::Vector2f(1650, 1700));
+                //cam->setPosition(sf::Vector2f(7300, 4400));
 
                 clearAllMainListsOfGameObjects();
                 mapa->load();
@@ -1269,55 +1270,114 @@ void Editor() {
 
 void editTiles() {
 
-    for (auto& prefab : painter->prefabsToPaint) {
+    painter->coutBrush();
+    std::cout << "\n\n\n";
+    
 
-        if (prefab->_object->type == GameObjectType::Terrain) {
+    if (painter->tool == toolType::RectBrush) {
+        if (painter->brush == brushes[0]) {
+            std::cout << "1\n";
+        }
+        else {
 
-            TerrainPrefab* tp = dynamic_cast<TerrainPrefab*>(prefab->_object);
-            //std::cout << prefab->position.x << ", " << prefab->position.y << "\n";
+            // TO-DO - autotiling
+            for (int y = 1; y < painter->brush.size() - 1; y++) {
+                for (int x = 1; x < painter->brush[y].size()-1; x++) {
+                    
+                    sf::Vector2i brush_size(painter->brush[y].size(), painter->brush.size());
 
-            Chunk* chunk = mapa->getChunk(tp->position);
-            if (chunk != nullptr) {
+                    sf::Vector2i tile_global_coord(int(worldMousePosition.x / 16 + x - brush_size.x / 2), int(worldMousePosition.y / 16 + y - brush_size.y / 2));
+                    sf::Vector2i chunk_coord(tile_global_coord.x / 16, tile_global_coord.y / 16);
+                    sf::Vector2i tile_coord(tile_global_coord.x % 16, tile_global_coord.y % 16);
 
-                chunk->terrain->edit(tp->position, tp->id);
-                chunk->lake->edit(tp->position, -1);
-                chunk->swamp->edit(tp->position, -1);
+                    //std::cout << chunk_coord.x << ", " << chunk_coord.y << "\n";
+                    //std::cout << tile_global_coord.x << ", " << tile_global_coord.y << "\n";
+                    //std::cout << tile_coord.x << ", " << tile_coord.y << "\n";
+                    mapa->getChunk(chunk_coord.x, chunk_coord.y)->terrain->edit(tile_coord.x, tile_coord.y, dynamic_cast<TerrainPrefab*>(painter->prefabToPaint)->id);
+                    mapa->getChunk(chunk_coord.x, chunk_coord.y)->lake->edit(tile_coord.x, tile_coord.y, -1);
+                    mapa->getChunk(chunk_coord.x, chunk_coord.y)->swamp->edit(tile_coord.x, tile_coord.y, -1);
+                }
+            }
 
-                mapa->generateBorders(chunk);
+            // TO-DO - autotiling
+            sf::Vector2i brush_size(painter->brush[0].size(), painter->brush.size());
 
-                //
+            sf::Vector2i tile_global_coord(int(worldMousePosition.x / 16 - brush_size.x / 2), int(worldMousePosition.y / 16 - brush_size.y / 2));
+            sf::Vector2i chunk_coord(tile_global_coord.x / 16, tile_global_coord.y / 16);
+            sf::Vector2i tile_coord(tile_global_coord.x % 16, tile_global_coord.y % 16);
+
+            sf::Vector2i l_tile_global_coord(int(worldMousePosition.x / 16 - brush_size.x / 2)-1, int(worldMousePosition.y / 16 - brush_size.y / 2));
+            sf::Vector2i l_chunk_coord(l_tile_global_coord.x / 16, l_tile_global_coord.y / 16);
+            sf::Vector2i l_tile_coord(l_tile_global_coord.x % 16, l_tile_global_coord.y % 16);
+            
+            short l_tile_id = mapa->getChunk(l_chunk_coord.x, l_chunk_coord.y)->terrain->tiles[l_tile_coord.y * 16 + l_tile_coord.x];
+            std::cout << "ltile id :" << l_tile_id << "\n";
+            short terrain_type = 1;
+            //std::cout << countOfBasicTerrain + (terrain_type*2-1) * 16 + 0 << "\n";
+            if (l_tile_id == countOfBasicTerrain + (terrain_type*2-1) * 16 + 0) {
+                std::cout << (terrain_type*2) * 16 + 9 << "\n";
+                mapa->getChunk(chunk_coord.x, chunk_coord.y)->terrain->edit(tile_coord.x, tile_coord.y, countOfBasicTerrain + (terrain_type*2-1) * 16 + 1);
             }
         }
+            
+    }
+    else {
 
-        if (prefab->_object->type == GameObjectType::Water) {
+        // TO-DO
+        for (auto& prefab : painter->prefabsToPaint) {
 
-            WaterPrefab* wp = dynamic_cast<WaterPrefab*>(prefab->_object);
-            //std::cout << prefab->position.x << ", " << prefab->position.y << "\n";
+            
+            if (prefab->_object->type == GameObjectType::Terrain) {
 
-            Chunk* chunk = mapa->getChunk(wp->position);
-            if (chunk != nullptr) {
-                
+                TerrainPrefab* tp = dynamic_cast<TerrainPrefab*>(prefab->_object);
+                //std::cout << prefab->position.x << ", " << prefab->position.y << "\n";
 
-                std::wstring prefab_name = dynamic_cast<WaterPrefab*>(prefab->_object)->name;
-                //std::wcout << prefab_name << L"\n";
-                
-                if (prefab_name == L"palette_lake") {
-                    chunk->terrain->edit(wp->position, wp->terrain->id);
-                    chunk->lake->edit(wp->position, wp->terrain->id);
-                    chunk->swamp->edit(wp->position, -1);
+                Chunk* chunk = mapa->getChunk(tp->position);
+                if (chunk != nullptr) {
+
+                    chunk->terrain->edit(tp->position, tp->id);
+                    chunk->lake->edit(tp->position, -1);
+                    chunk->swamp->edit(tp->position, -1);
+
+                    mapa->generateBorders(chunk);
+
+                    //
                 }
-                
-                if (prefab_name == L"palette_swamp") {
-                    chunk->terrain->edit(wp->position, wp->terrain->id);
-                    chunk->lake->edit(wp->position, -1);
-                    chunk->swamp->edit(wp->position, wp->terrain->id);
-                    cout << wp->terrain->id << "\n";
-                }
+            }
+            
 
-                mapa->generateBorders(chunk);
+            if (prefab->_object->type == GameObjectType::Water) {
+
+                WaterPrefab* wp = dynamic_cast<WaterPrefab*>(prefab->_object);
+                //std::cout << prefab->position.x << ", " << prefab->position.y << "\n";
+
+                Chunk* chunk = mapa->getChunk(wp->position);
+                if (chunk != nullptr) {
+
+
+                    std::wstring prefab_name = dynamic_cast<WaterPrefab*>(prefab->_object)->name;
+                    //std::wcout << prefab_name << L"\n";
+
+                    if (prefab_name == L"palette_lake") {
+                        chunk->terrain->edit(wp->position, wp->terrain->id);
+                        chunk->lake->edit(wp->position, wp->terrain->id);
+                        chunk->swamp->edit(wp->position, -1);
+                    }
+
+                    if (prefab_name == L"palette_swamp") {
+                        chunk->terrain->edit(wp->position, wp->terrain->id);
+                        chunk->lake->edit(wp->position, -1);
+                        chunk->swamp->edit(wp->position, wp->terrain->id);
+                        cout << wp->terrain->id << "\n";
+                    }
+
+                    mapa->generateBorders(chunk);
+                }
             }
         }
     }
+
+    
 }
 
 void editFloor() {

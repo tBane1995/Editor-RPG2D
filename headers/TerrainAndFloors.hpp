@@ -368,6 +368,15 @@ private:
 
 Terrain* terrain;
 
+namespace sf
+{
+	bool operator <(const Vector2i& lhs, const Vector2i& rhs)
+	{
+		return lhs.x != rhs.x ? lhs.x < rhs.x : lhs.y < rhs.y;
+	}
+}
+std::map < sf::Vector2i, std::wstring > map_terrain_sets;
+
 void createTerrainPrefabs() {
 
 	terrainGameObjects.clear();
@@ -385,7 +394,7 @@ void createTerrainPrefabs() {
 	terrainGameObjects.push_back(new TerrainPrefab(L"tiles\\tile_10", 10));               // 11
 
 	countOfBasicTerrain = terrainGameObjects.size();
-
+	
 	std::vector < std::wstring > sets_names;
 	sets_names.push_back(L"tiles\\set_0_water_sands");
 	sets_names.push_back(L"tiles\\set_0_sands_water");
@@ -393,6 +402,14 @@ void createTerrainPrefabs() {
 	sets_names.push_back(L"tiles\\set_1_grass_sands");
 	sets_names.push_back(L"tiles\\set_2_grass_gravel");
 	sets_names.push_back(L"tiles\\set_2_gravel_grass");
+
+	
+
+	map_terrain_sets.clear();
+	map_terrain_sets[sf::Vector2i(0, 1)] = L"tiles\\set_0_water_sands";
+	map_terrain_sets[sf::Vector2i(1, 0)] = L"tiles\\set_0_sands_water";
+	map_terrain_sets[sf::Vector2i(2, 1)] = L"tiles\\set_1_sands_grass";
+	map_terrain_sets[sf::Vector2i(1, 2)] = L"tiles\\set_1_grass_sands";
 
 	short id = countOfBasicTerrain;
 
