@@ -43,7 +43,7 @@ void loadShader(std::wstring pathfile) {
 void loadShaders() {
 
 	loadShader(L"shaders\\empty.frag");
-	loadShader(L"shaders\\water.frag");
+	//loadShader(L"shaders\\water.frag");
 	loadShader(L"shaders\\lake", L"shaders\\vertex.vert", L"shaders\\lake.frag");
 	loadShader(L"shaders\\river", L"shaders\\vertex.vert", L"shaders\\river.frag");
 	loadShader(L"shaders\\swamp", L"shaders\\vertex.vert", L"shaders\\swamp.frag");

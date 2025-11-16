@@ -27,7 +27,7 @@ public:
 
 		loadTextures();
 
-		texture = idleTextures[direction * 4 + frame];
+		textures.push_back(idleTextures[direction * 4 + frame]);
 
 		sprite = sf::Sprite();
 		sprite.setOrigin(texture->cx, texture->cy);
@@ -46,7 +46,7 @@ public:
 
 		loadTextures();
 
-		texture = idleTextures[direction * 4 + frame];
+		textures.push_back(idleTextures[direction * 4 + frame]);
 
 		sprite = sf::Sprite();
 		sprite.setOrigin(texture->cx, texture->cy);

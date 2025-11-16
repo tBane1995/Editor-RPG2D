@@ -42,9 +42,17 @@ public:
             }
             else if (this->object->type == GameObjectType::Terrain || this->object->type == GameObjectType::Water) {
                 texture = *this->object->texture->texture;
+                
                 rect = sf::IntRect(0, 0, 16, 16);
                 scale = sf::Vector2f(3, 3);
                 origin = sf::Vector2f(8, 8);
+            }
+            else if (this->object->type == GameObjectType::Floor) {
+                texture = *this->object->texture->texture;
+
+                rect = sf::IntRect(8, 8, 48, 48);
+                scale = sf::Vector2f(1, 1);
+                origin = sf::Vector2f(24, 24);
             }
             else if (this->object->type == GameObjectType::Building) {
                 texture = *(dynamic_cast<Building*>(this->object)->sprite.getTexture());
@@ -72,8 +80,8 @@ public:
                 origin = sf::Vector2f(texture.getSize().x / 2, texture.getSize().y / 2);
             }
             else if (this->object->type != GameObjectType::ItemOnMap) {
-                if (this->object != nullptr && this->object->texture != nullptr)
-                    texture = *this->object->texture->texture;
+                if (this->object != nullptr && !this->object->textures.empty())
+                    texture = *this->object->textures[0]->texture;
                 else if(this->object != nullptr && !this->object->textures.empty())
                     texture = *this->object->textures[0]->texture;
 
@@ -311,6 +319,7 @@ public:
         if (type == PaletteType::MapEditor)       setTerrainObjectsToPalette();
         if (type == PaletteType::BuildingEditor)  setFloorsObjectsToPalette();
 
+        scrollbar = nullptr;
         loadPalette();
         create_scrollbar();
 
@@ -342,11 +351,16 @@ public:
 
     void deleteGroupButtons() {
 
-        delete btnNavLeft;
-        btnNavLeft = nullptr;
-
-        delete btnNavRight;
-        btnNavRight = nullptr;
+        if (btnNavLeft != nullptr) {
+            delete btnNavLeft;
+            btnNavLeft = nullptr;
+        }
+       
+        if (btnNavRight != nullptr) {
+            delete btnNavRight;
+            btnNavRight = nullptr;
+        }
+        
 
         if (groupButtons.size() > 0) {
             for (int i = 0; i < groupButtons.size(); i++) {
@@ -1314,8 +1328,6 @@ public:
     }
 
     void createGroupButtons() {
-
-        deleteGroupButtons();
 
         btnNavLeft = new ButtonWithImage();
         btnNavLeft->setTexture(getSingleTexture(L"GUI\\groupButtons\\groupButton_to_left"));

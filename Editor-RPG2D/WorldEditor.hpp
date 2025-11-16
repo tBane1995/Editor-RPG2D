@@ -83,6 +83,8 @@ void Editor() {
             createFloorsPrefabs();
             createWaterPrefabs();
 
+            
+
             if (config != nullptr) {
                 config->load();
             }
@@ -94,6 +96,8 @@ void Editor() {
                 tip = nullptr;
                 context_menu = nullptr;
                 clipboard = new Clipboard();
+
+                
 
                 mapa = new Mapa();
 
@@ -160,6 +164,7 @@ void Editor() {
 
             editor_state = EditorStates::MapEditor;
 
+            
         }
         else if (editor_state == EditorStates::MapEditor) {
 

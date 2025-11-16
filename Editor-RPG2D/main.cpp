@@ -96,7 +96,7 @@
 #include "headers/CharacterInfoPanel.hpp"
 //#include "headers/InstructionsWorldEditor.hpp"    // TO-DO
 //#include "headers/InstructionsBuildingEditor.hpp" // TO-DO
-//#include "headers/InstructionsMeshEditor.hpp"     // TO-DOS
+//#include "headers/InstructionsMeshEditor.hpp"     // TO-DO
 
 #include "headers/Clipboard.hpp"
 #include "headers/History.hpp"
@@ -670,7 +670,7 @@ int main()
     
     //editPixels("assets\\sets\\new_sets\\brown tshirt", sf::Color::White, sf::Color::Transparent);
     
-    editPixels("assets\\sets\\items\\gray apron", sf::Color::White, sf::Color::Transparent);
+    //editPixels("assets\\sets\\items\\gray apron", sf::Color::White, sf::Color::Transparent);
     
     ProgressBar* progress_bar = new ProgressBar();
 
